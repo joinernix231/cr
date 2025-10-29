@@ -50,7 +50,7 @@ jobs:
         run: php artisan test --coverage --coverage-clover=coverage.xml
 
       - name: 📊 Subir cobertura de código
-        uses: codecov/codecov-action@v3
+        uses: codecov/codecov-action@v4
         with:
           file: ./coverage.xml
           flags: unittests
@@ -216,7 +216,7 @@ jobs:
           echo "🚀 Pipeline completado exitosamente" >> ci-report.md
 
       - name: 📤 Subir reporte como artefacto
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: ci-report
           path: ci-report.md

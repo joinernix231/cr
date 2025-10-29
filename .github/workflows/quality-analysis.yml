@@ -69,7 +69,7 @@ jobs:
           echo "✅ Análisis completado" >> static-analysis-report.md
 
       - name: 📤 Subir reporte como artefacto
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: static-analysis-report
           path: static-analysis-report.md
@@ -128,7 +128,7 @@ jobs:
           echo "✅ Análisis de seguridad completado" >> security-report.md
 
       - name: 📤 Subir reporte de seguridad
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: security-report
           path: security-report.md
@@ -181,7 +181,7 @@ jobs:
           echo "✅ Análisis de rendimiento completado" >> performance-report.md
 
       - name: 📤 Subir reporte de rendimiento
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: performance-report
           path: performance-report.md
@@ -227,7 +227,7 @@ jobs:
           echo "🚀 Análisis de calidad completado exitosamente" >> quality-report.md
 
       - name: 📤 Subir reporte consolidado
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: quality-report
           path: quality-report.md
