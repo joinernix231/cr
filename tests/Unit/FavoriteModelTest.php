@@ -4,8 +4,8 @@ namespace Tests\Unit;
 
 use App\Models\Favorite;
 use App\Models\User;
-use Tests\TestCase;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
 class FavoriteModelTest extends TestCase
 {
@@ -17,13 +17,13 @@ class FavoriteModelTest extends TestCase
     public function test_can_create_favorite(): void
     {
         $user = User::factory()->create();
-        
+
         $favoriteData = [
             'user_id' => $user->id,
             'imdb_id' => 'tt0133093',
             'title' => 'The Matrix',
             'year' => '1999',
-            'poster' => 'https://example.com/poster.jpg'
+            'poster' => 'https://example.com/poster.jpg',
         ];
 
         $favorite = Favorite::create($favoriteData);
@@ -53,7 +53,7 @@ class FavoriteModelTest extends TestCase
     public function test_user_can_have_multiple_favorites(): void
     {
         $user = User::factory()->create();
-        
+
         Favorite::factory()->create(['user_id' => $user->id]);
         Favorite::factory()->create(['user_id' => $user->id]);
         Favorite::factory()->create(['user_id' => $user->id]);
@@ -67,18 +67,18 @@ class FavoriteModelTest extends TestCase
     public function test_cannot_create_duplicate_favorites(): void
     {
         $user = User::factory()->create();
-        
+
         $favoriteData = [
             'user_id' => $user->id,
             'imdb_id' => 'tt0133093',
             'title' => 'The Matrix',
             'year' => '1999',
-            'poster' => 'https://example.com/poster.jpg'
+            'poster' => 'https://example.com/poster.jpg',
         ];
 
         // Crear el primer favorito
         Favorite::create($favoriteData);
-        
+
         // Intentar crear un duplicado debería usar firstOrCreate
         $favorite = Favorite::firstOrCreate(
             ['user_id' => $user->id, 'imdb_id' => 'tt0133093'],
@@ -95,7 +95,7 @@ class FavoriteModelTest extends TestCase
     {
         $user1 = User::factory()->create();
         $user2 = User::factory()->create();
-        
+
         Favorite::factory()->create(['user_id' => $user1->id]);
         Favorite::factory()->create(['user_id' => $user1->id]);
         Favorite::factory()->create(['user_id' => $user2->id]);
@@ -116,9 +116,9 @@ class FavoriteModelTest extends TestCase
         $favorite = Favorite::factory()->create(['user_id' => $user->id]);
 
         $this->assertCount(1, $user->favorites);
-        
+
         $favorite->delete();
-        
+
         $this->assertCount(0, $user->fresh()->favorites);
     }
 }

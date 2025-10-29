@@ -2,12 +2,12 @@
 
 namespace Tests\Feature;
 
-use App\Models\User;
-use App\Models\Movie;
 use App\Models\Favorite;
+use App\Models\Movie;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
 use Illuminate\Support\Facades\Http;
+use Tests\TestCase;
 
 class DashboardControllerTest extends TestCase
 {
@@ -80,12 +80,12 @@ class DashboardControllerTest extends TestCase
                         'Year' => '1999',
                         'imdbID' => 'tt0133093',
                         'Type' => 'movie',
-                        'Poster' => 'https://example.com/poster.jpg'
-                    ]
+                        'Poster' => 'https://example.com/poster.jpg',
+                    ],
                 ],
                 'totalResults' => '1',
-                'Response' => 'True'
-            ], 200)
+                'Response' => 'True',
+            ], 200),
         ]);
 
         $response = $this->actingAs($this->user)->get('/dashboard?search=Matrix');
@@ -102,8 +102,8 @@ class DashboardControllerTest extends TestCase
         Http::fake([
             'omdbapi.com/*' => Http::response([
                 'Response' => 'False',
-                'Error' => 'Movie not found!'
-            ], 200)
+                'Error' => 'Movie not found!',
+            ], 200),
         ]);
 
         $response = $this->actingAs($this->user)->get('/dashboard?search=NonExistentMovie');

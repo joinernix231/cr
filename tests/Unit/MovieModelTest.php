@@ -22,7 +22,7 @@ class MovieModelTest extends TestCase
             'director' => 'The Wachowskis',
             'genre' => 'Sci-Fi',
             'year' => 1999,
-            'poster' => 'https://example.com/poster.jpg'
+            'poster' => 'https://example.com/poster.jpg',
         ];
 
         $movie = Movie::create($movieData);
@@ -41,11 +41,11 @@ class MovieModelTest extends TestCase
     public function test_movie_requires_title(): void
     {
         $this->expectException(\Illuminate\Database\QueryException::class);
-        
+
         Movie::create([
             'director' => 'Test Director',
             'genre' => 'Action',
-            'year' => 2023
+            'year' => 2023,
         ]);
     }
 
@@ -56,13 +56,13 @@ class MovieModelTest extends TestCase
     {
         $user = User::factory()->create();
         $movie = Movie::factory()->create();
-        
+
         $favorite = Favorite::create([
             'user_id' => $user->id,
             'imdb_id' => 'tt0133093',
             'title' => $movie->title,
             'year' => $movie->year,
-            'poster' => $movie->poster
+            'poster' => $movie->poster,
         ]);
 
         $this->assertTrue($user->favorites()->exists());
@@ -97,7 +97,7 @@ class MovieModelTest extends TestCase
         $sciFiMovies = Movie::where('genre', 'Sci-Fi')->get();
 
         $this->assertCount(2, $sciFiMovies);
-        $this->assertTrue($sciFiMovies->every(fn($movie) => $movie->genre === 'Sci-Fi'));
+        $this->assertTrue($sciFiMovies->every(fn ($movie) => $movie->genre === 'Sci-Fi'));
     }
 
     /**
@@ -112,6 +112,6 @@ class MovieModelTest extends TestCase
         $movies1999 = Movie::where('year', 1999)->get();
 
         $this->assertCount(2, $movies1999);
-        $this->assertTrue($movies1999->every(fn($movie) => $movie->year === 1999));
+        $this->assertTrue($movies1999->every(fn ($movie) => $movie->year === 1999));
     }
 }

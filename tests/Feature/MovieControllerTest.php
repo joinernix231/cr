@@ -2,9 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Models\User;
 use App\Models\Movie;
-use App\Models\Favorite;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -60,7 +59,7 @@ class MovieControllerTest extends TestCase
             'director' => 'The Wachowskis',
             'genre' => 'Sci-Fi',
             'year' => 1999,
-            'poster' => 'https://example.com/poster.jpg'
+            'poster' => 'https://example.com/poster.jpg',
         ];
 
         $response = $this->actingAs($this->user)->post('/movies', $movieData);
@@ -77,7 +76,7 @@ class MovieControllerTest extends TestCase
         $movieData = [
             'director' => 'Test Director',
             'genre' => 'Action',
-            'year' => 2023
+            'year' => 2023,
         ];
 
         $response = $this->actingAs($this->user)->post('/movies', $movieData);
@@ -106,13 +105,13 @@ class MovieControllerTest extends TestCase
     public function test_can_update_movie(): void
     {
         $movie = Movie::factory()->create();
-        
+
         $updateData = [
             'title' => 'Updated Title',
             'director' => 'Updated Director',
             'genre' => 'Updated Genre',
             'year' => 2024,
-            'poster' => 'https://example.com/updated-poster.jpg'
+            'poster' => 'https://example.com/updated-poster.jpg',
         ];
 
         $response = $this->actingAs($this->user)->put("/movies/{$movie->id}", $updateData);

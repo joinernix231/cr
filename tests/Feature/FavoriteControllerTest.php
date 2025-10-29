@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Models\User;
 use App\Models\Favorite;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -49,7 +49,7 @@ class FavoriteControllerTest extends TestCase
             'imdb_id' => 'tt0133093',
             'title' => 'The Matrix',
             'year' => '1999',
-            'poster' => 'https://example.com/poster.jpg'
+            'poster' => 'https://example.com/poster.jpg',
         ];
 
         $response = $this->actingAs($this->user)->post('/favorites', $favoriteData);
@@ -67,12 +67,12 @@ class FavoriteControllerTest extends TestCase
             'imdb_id' => 'tt0133093',
             'title' => 'The Matrix',
             'year' => '1999',
-            'poster' => 'https://example.com/poster.jpg'
+            'poster' => 'https://example.com/poster.jpg',
         ];
 
         // Crear el primer favorito
         $this->actingAs($this->user)->post('/favorites', $favoriteData);
-        
+
         // Intentar crear un duplicado
         $response = $this->actingAs($this->user)->post('/favorites', $favoriteData);
 
@@ -115,7 +115,7 @@ class FavoriteControllerTest extends TestCase
         $favoriteData = [
             'title' => 'The Matrix',
             'year' => '1999',
-            'poster' => 'https://example.com/poster.jpg'
+            'poster' => 'https://example.com/poster.jpg',
         ];
 
         $response = $this->actingAs($this->user)->post('/favorites', $favoriteData);
@@ -132,7 +132,7 @@ class FavoriteControllerTest extends TestCase
         $favoriteData = [
             'imdb_id' => 'tt0133093',
             'year' => '1999',
-            'poster' => 'https://example.com/poster.jpg'
+            'poster' => 'https://example.com/poster.jpg',
         ];
 
         $response = $this->actingAs($this->user)->post('/favorites', $favoriteData);
@@ -147,7 +147,7 @@ class FavoriteControllerTest extends TestCase
     public function test_only_shows_user_favorites(): void
     {
         $otherUser = User::factory()->create();
-        
+
         Favorite::factory()->create(['user_id' => $this->user->id, 'title' => 'My Favorite']);
         Favorite::factory()->create(['user_id' => $otherUser->id, 'title' => 'Other User Favorite']);
 

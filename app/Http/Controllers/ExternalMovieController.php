@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Http;
 
 class ExternalMovieController extends Controller
 {
@@ -17,7 +16,7 @@ class ExternalMovieController extends Controller
     {
         $query = $request->input('query');
 
-        if (!$query) {
+        if (! $query) {
             return redirect()->route('dashboard')->with('error', 'Debes ingresar un término de búsqueda.');
         }
 

@@ -4,8 +4,8 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
 use Illuminate\Support\Facades\Http;
+use Tests\TestCase;
 
 class ExternalMovieControllerTest extends TestCase
 {
@@ -52,23 +52,23 @@ class ExternalMovieControllerTest extends TestCase
                         'Year' => '1999',
                         'imdbID' => 'tt0133093',
                         'Type' => 'movie',
-                        'Poster' => 'https://example.com/poster.jpg'
+                        'Poster' => 'https://example.com/poster.jpg',
                     ],
                     [
                         'Title' => 'The Matrix Reloaded',
                         'Year' => '2003',
                         'imdbID' => 'tt0234215',
                         'Type' => 'movie',
-                        'Poster' => 'https://example.com/poster2.jpg'
-                    ]
+                        'Poster' => 'https://example.com/poster2.jpg',
+                    ],
                 ],
                 'totalResults' => '2',
-                'Response' => 'True'
-            ], 200)
+                'Response' => 'True',
+            ], 200),
         ]);
 
         $response = $this->actingAs($this->user)->post('/movies/search', [
-            'query' => 'Matrix'
+            'query' => 'Matrix',
         ]);
 
         $response->assertRedirect();
@@ -84,12 +84,12 @@ class ExternalMovieControllerTest extends TestCase
         Http::fake([
             'omdbapi.com/*' => Http::response([
                 'Response' => 'False',
-                'Error' => 'Movie not found!'
-            ], 200)
+                'Error' => 'Movie not found!',
+            ], 200),
         ]);
 
         $response = $this->actingAs($this->user)->post('/movies/search', [
-            'query' => 'NonExistentMovie'
+            'query' => 'NonExistentMovie',
         ]);
 
         $response->assertRedirect();
@@ -103,11 +103,11 @@ class ExternalMovieControllerTest extends TestCase
     {
         // Mock de error de conexión
         Http::fake([
-            'omdbapi.com/*' => Http::response([], 500)
+            'omdbapi.com/*' => Http::response([], 500),
         ]);
 
         $response = $this->actingAs($this->user)->post('/movies/search', [
-            'query' => 'Matrix'
+            'query' => 'Matrix',
         ]);
 
         $response->assertRedirect();
@@ -130,7 +130,7 @@ class ExternalMovieControllerTest extends TestCase
     public function test_search_query_minimum_length(): void
     {
         $response = $this->actingAs($this->user)->post('/movies/search', [
-            'query' => 'a'
+            'query' => 'a',
         ]);
 
         $response->assertSessionHasErrors(['query']);
@@ -149,7 +149,7 @@ class ExternalMovieControllerTest extends TestCase
                 'Year' => '2023',
                 'imdbID' => "tt000000{$i}",
                 'Type' => 'movie',
-                'Poster' => "https://example.com/poster{$i}.jpg"
+                'Poster' => "https://example.com/poster{$i}.jpg",
             ];
         }
 
@@ -157,13 +157,13 @@ class ExternalMovieControllerTest extends TestCase
             'omdbapi.com/*' => Http::response([
                 'Search' => $searchResults,
                 'totalResults' => '100',
-                'Response' => 'True'
-            ], 200)
+                'Response' => 'True',
+            ], 200),
         ]);
 
         $response = $this->actingAs($this->user)->post('/movies/search', [
             'query' => 'Movie',
-            'page' => 2
+            'page' => 2,
         ]);
 
         $response->assertRedirect();
@@ -183,17 +183,17 @@ class ExternalMovieControllerTest extends TestCase
                         'Year' => '1999',
                         'imdbID' => 'tt0133093',
                         'Type' => 'movie',
-                        'Poster' => 'https://example.com/poster.jpg'
-                    ]
+                        'Poster' => 'https://example.com/poster.jpg',
+                    ],
                 ],
                 'totalResults' => '1',
-                'Response' => 'True'
-            ], 200)
+                'Response' => 'True',
+            ], 200),
         ]);
 
         $response = $this->actingAs($this->user)->post('/movies/search', [
             'query' => 'Matrix',
-            'type' => 'movie'
+            'type' => 'movie',
         ]);
 
         $response->assertRedirect();

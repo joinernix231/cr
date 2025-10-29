@@ -1,6 +1,7 @@
 <?php
 
 // app/Http/Controllers/FavoriteController.php
+
 namespace App\Http\Controllers;
 
 use App\Models\Favorite;
@@ -11,6 +12,7 @@ class FavoriteController extends Controller
     public function index(Request $request)
     {
         $favorites = Favorite::where('user_id', $request->user()->id)->get();
+
         return view('favorites.index', compact('favorites'));
     }
 
@@ -18,9 +20,9 @@ class FavoriteController extends Controller
     {
         $request->validate([
             'imdb_id' => 'required',
-            'title'   => 'required',
-            'year'    => 'nullable',
-            'poster'  => 'nullable',
+            'title' => 'required',
+            'year' => 'nullable',
+            'poster' => 'nullable',
         ]);
 
         Favorite::firstOrCreate(
@@ -29,8 +31,8 @@ class FavoriteController extends Controller
                 'imdb_id' => $request->imdb_id,
             ],
             [
-                'title'  => $request->title,
-                'year'   => $request->year,
+                'title' => $request->title,
+                'year' => $request->year,
                 'poster' => $request->poster,
             ]
         );
