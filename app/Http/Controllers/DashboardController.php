@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Favorite;
+use App\Models\Movie;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
-use App\Models\Favorite;
-use App\Models\Movie; // 👈 Importamos el modelo de tu CRUD local
 
 class DashboardController extends Controller
 {

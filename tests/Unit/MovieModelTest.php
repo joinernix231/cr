@@ -2,11 +2,11 @@
 
 namespace Tests\Unit;
 
+use App\Models\Favorite;
 use App\Models\Movie;
 use App\Models\User;
-use App\Models\Favorite;
-use Tests\TestCase;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
 class MovieModelTest extends TestCase
 {
