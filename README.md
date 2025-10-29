@@ -1,4 +1,47 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🎬 Catálogo de Películas
+
+<p align="center">
+  <a href="https://laravel.com" target="_blank">
+    <img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo">
+  </a>
+</p>
+
+<p align="center">
+  <strong>Aplicación web de catálogo de películas desarrollada con Laravel 12 y MySQL</strong><br>
+  <em>Proyecto universitario con arquitectura MVC, integración de APIs externas y sistema completo de gestión</em>
+</p>
+
+## 🚀 Acceso Rápido
+
+**Usuario Demo para Evaluación:**
+- **Email**: `profesora@demo.com`
+- **Contraseña**: `demo123`
+
+## 📋 Instalación Ultra Rápida
+
+```bash
+# Instalación automática completa
+chmod +x install.sh && ./install.sh
+
+# Iniciar aplicación
+php artisan serve
+
+# Acceder en navegador
+# http://localhost:8000
+```
+
+## 📚 Documentación Completa
+
+**👉 [Ver Documentación Completa](DOCUMENTACION_COMPLETA.md)**
+
+La documentación incluye:
+- ✅ Arquitectura del sistema
+- ✅ Guía de instalación detallada
+- ✅ Documentación de API
+- ✅ Testing y calidad
+- ✅ Despliegue y configuración
+- ✅ Diagramas técnicos
+- ✅ Guía para evaluación
 
 <p align="center">
 <a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
